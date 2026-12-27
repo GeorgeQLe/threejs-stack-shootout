@@ -27,10 +27,11 @@ Status date: 2026-02-26
 - [x] Build/verify shared and CLI packages.
 
 ## Phase 03: Apps - Cube / HTML UI / Pixi UI
-- [ ] Implement `three-cube`.
-- [ ] Implement `three-html-ui`.
-- [ ] Implement `three-pixi-ui`.
+- [x] Implement `three-cube`.
+- [x] Implement `three-html-ui`.
+- [x] Implement `three-pixi-ui`.
 - [ ] Verify benchmark controls + JSON output for all three.
+- [x] Implement `babylon-gui`.
 
 ## Phase 04: Apps - Rapier / ECS Rapier
 - [ ] Implement `three-rapier-bounce`.
