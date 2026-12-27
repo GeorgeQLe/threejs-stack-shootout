@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { setupBenchmarkCanvas } from "@bench/shared/three";
 import { createOrbitCameraPath } from "@bench/shared/three";
-import { createBenchmarkOverlay } from "@bench/shared/bench";
+import { createBenchmarkOverlay, readCountParam } from "@bench/shared/bench";
 import { runBenchmark } from "@bench/shared/bench";
 import type { BenchConfig } from "@bench/shared/bench";
 import { mulberry32 } from "@bench/shared/math";
@@ -11,9 +11,9 @@ const params = new URLSearchParams(window.location.search);
 const dpr = params.has("dpr") ? Number(params.get("dpr")) : undefined;
 const warmupMs = params.has("warmupMs") ? Number(params.get("warmupMs")) : undefined;
 const measureMs = params.has("measureMs") ? Number(params.get("measureMs")) : undefined;
-const entities = Math.min(Math.max(1, Number(params.get("entities")) || 50), 100000);
-const uiWidgets = Math.min(Math.max(0, Number(params.get("uiWidgets")) || 100), 1000);
-const lights = Math.min(Math.max(1, Number(params.get("lights")) || 2), 8);
+const entities = readCountParam(params, "entities", { fallback: 50, min: 1, max: 100000 });
+const uiWidgets = readCountParam(params, "uiWidgets", { fallback: 100, min: 0, max: 1000 });
+const lights = readCountParam(params, "lights", { fallback: 2, min: 1, max: 8 });
 
 // --- Canvas setup ---
 const { canvas, width, height } = setupBenchmarkCanvas({ dpr });

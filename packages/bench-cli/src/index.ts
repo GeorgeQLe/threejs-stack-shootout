@@ -71,6 +71,11 @@ function parseCliArgs(argv: string[]): CliOptions {
       continue;
     }
 
+    // pnpm passes the separating "--" on to the script.
+    if (arg === "--") {
+      continue;
+    }
+
     if (arg.startsWith("-")) {
       throw new Error(`Unknown option: ${arg}\n\n${USAGE}`);
     }

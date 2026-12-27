@@ -6,6 +6,7 @@
     "dev": "pnpm -r --parallel dev",
     "build": "pnpm -r build",
     "preview": "pnpm -r preview",
+    "test": "pnpm --filter \"./packages/*\" build && node --test tests/*.test.mjs",
     "bench:aggregate": "node packages/bench-cli/dist/index.js"
   },
   "devDependencies": {
