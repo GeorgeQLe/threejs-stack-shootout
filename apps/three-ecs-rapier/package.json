@@ -2,11 +2,6 @@
   "name": "app-three-ecs-rapier",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite --port 5177",
-    "build": "vite build",
-    "preview": "vite preview --port 4177"
-  },
   "dependencies": {
     "@bench/shared": "workspace:*"
   },

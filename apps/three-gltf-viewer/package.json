@@ -2,11 +2,6 @@
   "name": "app-three-gltf-viewer",
   "private": true,
   "type": "module",
-  "scripts": {
-    "dev": "vite --port 5178",
-    "build": "vite build",
-    "preview": "vite preview --port 4178"
-  },
   "dependencies": {
     "@bench/shared": "workspace:*"
   },
